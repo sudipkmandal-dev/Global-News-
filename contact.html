@@ -1,88 +1,623 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global News - Breaking News. Breaking Boundaries.</title>
-    <!-- boostap css link -->
-     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-    <!-- font awesome link -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- custom css link -->
-    <link rel="stylesheet" href="./style.css">
-    <!-- fabicon link -->
-    <link rel="icon" href="./image/news_navicon.png" type="image/x-icon">
 
-    <!-- contact style -->
-     <style>
-      *{
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
-    font-family: cursive;
-  }
-      .container {
-      max-width: 500px;
-      background: #fff;
-      margin-top: 50px;
-      margin-bottom: 50px;
-      padding: 30px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Global News | Breaking News. Breaking Boundaries.</title>
+
+  <!-- bootstrap css -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
+
+  <!-- font awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- google fonts (premium typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- custom css -->
+  <link rel="stylesheet" href="./style.css">
+
+  <!-- favicon -->
+  <link rel="icon" href="./image/news_navicon.png" type="image/x-icon">
+
+  <!-- contact page premium style -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', cursive;
     }
 
-    h2 {
+    html { scroll-behavior: smooth; }
+
+    /* ===== PREMIUM FEATURE: PROGRESS BAR ===== */
+    .gn-progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, #e50914, #ff6b6b, #fff);
+      z-index: 100000;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 10px rgba(229,9,20,0.8);
+    }
+
+    /* ===== PREMIUM FEATURE: PRELOADER ===== */
+    .gn-preloader {
+      position: fixed;
+      inset: 0;
+      background: #0a0a0a;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .gn-preloader.hide { opacity: 0; visibility: hidden; }
+    .gn-preloader-inner { text-align: center; color: #fff; }
+    .gn-loader-ring {
+      width: 70px; height: 70px;
+      border: 4px solid rgba(255,255,255,0.15);
+      border-top-color: #e50914;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      animation: gnSpin 1s linear infinite;
+    }
+    @keyframes gnSpin { to { transform: rotate(360deg); } }
+    .gn-preloader h2 {
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 4px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .gn-preloader p { color: #ffb3b3; font-size: 0.85rem; letter-spacing: 1px; }
+
+    /* ===== PREMIUM FEATURE: HERO BANNER ===== */
+    .contact-hero {
+      position: relative;
+      height: 320px;
+      background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(120,0,0,0.80)),
+                  url('https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=1600')
+                  center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      color: #333;
+      color: #fff;
+      overflow: hidden;
+      border-bottom: 4px solid #e50914;
+    }
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+    }
+    .contact-hero-content {
+      position: relative;
+      z-index: 2;
+      animation: gnFadeUp 1s ease;
+    }
+    .contact-hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+    }
+    .contact-hero-content h1 span { color: #ff4d4d; }
+    .contact-hero-content p {
+      font-size: 1.1rem;
+      color: #ffd6d6;
+      letter-spacing: 1px;
       margin-bottom: 20px;
     }
+    .contact-hero-content .gn-hero-line {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, #e50914, #fff);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    @keyframes gnFadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-    label {
-      font-weight: bold;
+    /* ===== PREMIUM FEATURE: SECTION HEADING ===== */
+    .gn-section-title {
+      text-align: center;
+      margin: 50px 0 30px;
+      position: relative;
+    }
+    .gn-section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #111;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .gn-section-title h2 span { color: #e50914; }
+    .gn-section-title p {
+      font-size: 0.95rem;
+      color: #666;
+      margin: 0;
+    }
+    .gn-section-title::after {
+      content: "";
       display: block;
-      margin-bottom: 5px;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #e50914, #ff6b6b);
+      margin: 14px auto 0;
+      border-radius: 2px;
     }
 
-    input, textarea {
-      width: 100%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-      font-size: 16px;
+    /* ===== PREMIUM FEATURE: CONTACT INFO CARDS ===== */
+    .gn-contact-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    .gn-info-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      border-top: 4px solid #e50914;
+      transition: all 0.35s ease;
+    }
+    .gn-info-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 36px rgba(229,9,20,0.18);
+      border-top-color: #ff6b6b;
+    }
+    .gn-info-card i {
+      font-size: 2rem;
+      color: #e50914;
+      margin-bottom: 14px;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gn-info-card:hover i { transform: scale(1.2) rotate(-5deg); }
+    .gn-info-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .gn-info-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.6;
+      margin: 0;
     }
 
-    .send {
+    /* ===== PREMIUM FEATURE: CONTACT FORM ===== */
+    .gn-contact-wrapper {
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 30px;
+    }
+    .gn-contact-left {
+      background: linear-gradient(135deg, #0a0a0a, #2a0000);
+      color: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .gn-contact-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=800')
+                  center/cover no-repeat;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .gn-contact-left > * { position: relative; z-index: 1; }
+    .gn-contact-left h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+    .gn-contact-left h3 span { color: #ff4d4d; }
+    .gn-contact-left p {
+      font-size: 0.92rem;
+      color: #ffd6d6;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .gn-contact-left .gn-cl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .gn-contact-left .gn-cl-item i {
+      font-size: 1.1rem;
+      color: #ff4d4d;
+      margin-top: 3px;
+      width: 22px;
+      text-align: center;
+    }
+    .gn-contact-left .gn-cl-item div strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #fff;
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+    }
+    .gn-contact-left .gn-cl-item div span {
+      font-size: 0.85rem;
+      color: #ffd6d6;
+    }
+    .gn-contact-left .gn-cl-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .gn-contact-left .gn-cl-social a {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      font-size: 1rem;
+      transition: all 0.35s ease;
+      text-decoration: none;
+    }
+    .gn-contact-left .gn-cl-social a:hover {
+      background: #fff;
+      color: #c40000;
+      transform: translateY(-4px) scale(1.12);
+      box-shadow: 0 8px 18px rgba(255,255,255,0.35);
+    }
+
+    .gn-contact-form {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .gn-contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #111;
+      margin-bottom: 8px;
+    }
+    .gn-contact-form h3 span { color: #e50914; }
+    .gn-contact-form > p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+    .gn-form-group { margin-bottom: 18px; position: relative; }
+    .gn-form-group label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 6px;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .gn-form-group input,
+    .gn-form-group textarea,
+    .gn-form-group select {
       width: 100%;
-      background: red;
-      color: white;
+      padding: 12px 16px;
+      border: 2px solid #eee;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-family: 'Poppins', sans-serif;
+      color: #222;
+      background: #fafafa;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    .gn-form-group input:focus,
+    .gn-form-group textarea:focus,
+    .gn-form-group select:focus {
+      border-color: #e50914;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(229,9,20,0.1);
+    }
+    .gn-form-group textarea { resize: vertical; min-height: 130px; }
+    .gn-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .gn-submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #e50914, #b0060f);
+      color: #fff;
       border: none;
-      padding: 10px;
-      font-size: 18px;
-      border-radius: 5px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
       cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 18px rgba(229,9,20,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
     }
-     </style>
+    .gn-submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(229,9,20,0.55);
+      background: linear-gradient(135deg, #ff1a1a, #e50914);
+    }
+    .gn-submit-btn:active { transform: translateY(-1px); }
+    .gn-form-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .gn-form-status.show { display: flex; }
+    .gn-form-status.success {
+      background: #e6f7e6;
+      color: #1a7f1a;
+      border: 1px solid #b3e6b3;
+    }
+    .gn-form-status.error {
+      background: #ffe6e6;
+      color: #c40000;
+      border: 1px solid #ffb3b3;
+    }
 
+    /* ===== PREMIUM FEATURE: MAP SECTION ===== */
+    .gn-map-section {
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    .gn-map-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border: 4px solid #fff;
+      position: relative;
+    }
+    .gn-map-wrap iframe {
+      width: 100%;
+      height: 380px;
+      border: none;
+      display: block;
+      filter: grayscale(20%);
+      transition: filter 0.4s ease;
+    }
+    .gn-map-wrap:hover iframe { filter: grayscale(0%); }
+
+    /* ===== PREMIUM FEATURE: FAQ SECTION ===== */
+    .gn-faq-section {
+      max-width: 900px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    .gn-faq-item {
+      background: #fff;
+      border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      overflow: hidden;
+      border-left: 4px solid #e50914;
+      transition: all 0.3s ease;
+    }
+    .gn-faq-item:hover { box-shadow: 0 8px 22px rgba(229,9,20,0.12); }
+    .gn-faq-q {
+      padding: 18px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #111;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+    .gn-faq-q:hover { background: #fafafa; }
+    .gn-faq-q i {
+      color: #e50914;
+      transition: transform 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .gn-faq-item.open .gn-faq-q i { transform: rotate(180deg); }
+    .gn-faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 20px;
+      font-size: 0.88rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .gn-faq-item.open .gn-faq-a {
+      max-height: 200px;
+      padding: 0 20px 18px;
+    }
+
+    /* ===== PREMIUM FEATURE: CTA STRIP ===== */
+    .gn-cta-strip {
+      background: linear-gradient(135deg, #e50914, #b0060f);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      margin-bottom: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .gn-cta-strip::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/518543/pexels-photo-518543.jpeg?auto=compress&cs=tinysrgb&w=1200')
+                  center/cover no-repeat;
+      opacity: 0.12;
+    }
+    .gn-cta-strip > * { position: relative; z-index: 1; }
+    .gn-cta-strip h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+    .gn-cta-strip p {
+      font-size: 1rem;
+      color: #ffe6e6;
+      margin-bottom: 20px;
+    }
+    .gn-cta-strip a {
+      display: inline-block;
+      background: #fff;
+      color: #e50914;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .gn-cta-strip a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+      background: #111;
+      color: #fff;
+    }
+
+    /* ===== PREMIUM FEATURE: SCROLL TO TOP ===== */
+    .gn-scroll-top {
+      position: fixed;
+      right: 25px; bottom: 85px;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: #e50914;
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .gn-scroll-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .gn-scroll-top:hover { background: #fff; color: #e50914; transform: translateY(-4px) scale(1.1); }
+
+    /* ===== PREMIUM FEATURE: SIMPLE FOOTER (HOME STYLE) ===== */
+    .gn-simple-footer {
+      background: #0a0a0a;
+      color: #fff;
+      text-align: center;
+      padding: 30px 20px;
+      border-top: 4px solid #e50914;
+      position: relative;
+    }
+    .gn-simple-footer p {
+      font-size: 0.9rem;
+      color: #ffd6d6;
+      line-height: 1.9;
+      margin: 0;
+    }
+    .gn-simple-footer p strong { color: #fff; }
+    .gn-simple-footer .gn-sf-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #e50914, #fff);
+      margin: 0 auto 14px;
+      border-radius: 2px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .gn-contact-wrapper { grid-template-columns: 1fr; }
+      .gn-contact-info { grid-template-columns: 1fr; max-width: 500px; }
+    }
+    @media (max-width: 600px) {
+      .contact-hero { height: 260px; }
+      .contact-hero-content h1 { font-size: 2rem; }
+      .contact-hero-content p { font-size: 0.9rem; }
+      .gn-section-title h2 { font-size: 1.6rem; }
+      .gn-form-row { grid-template-columns: 1fr; }
+      .gn-contact-form { padding: 30px 20px; }
+      .gn-contact-left { padding: 30px 20px; }
+      .gn-cta-strip h2 { font-size: 1.5rem; }
+    }
+  </style>
 </head>
+
 <body>
 
-    <!-- navbar start -->
-     <nav class="navbar navbar-expand-lg custom-navbar">
+  <!-- ===== PROGRESS BAR ===== -->
+  <div class="gn-progress-bar" id="gnProgressBar"></div>
+
+  <!-- ===== PRELOADER ===== -->
+  <div class="gn-preloader" id="gnPreloader">
+    <div class="gn-preloader-inner">
+      <div class="gn-loader-ring"></div>
+      <h2>GLOBAL NEWS</h2>
+      <p>Breaking News. Breaking Boundaries.</p>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="gn-scroll-top" id="gnScrollTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- navbar start -->
+  <nav class="navbar navbar-expand-lg custom-navbar">
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav mr-auto">
-        <li class="nav-item active"><a class="nav-link" href="./index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Top News</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Kolkata</a></li>
         <li class="nav-item"><a class="nav-link" href="#">India</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Game</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Life Style</a></li>
         <li class="nav-item"><a class="nav-link" href="#">Entertainment</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Picture</a></li>
+        <li class="nav-item active"><a class="nav-link" href="./contact.html">Contact Us</a></li>
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown">Others</a>
           <div class="dropdown-menu">
@@ -98,44 +633,425 @@
       <!-- Search -->
       <form class="form-inline ml-3">
         <input class="form-control mr-sm-2" type="search" placeholder="Search latest news...">
-        <button class="btn btn-outline-light" type="submit"">Search</button>
+        <button class="btn btn-outline-light" type="submit">Search</button>
       </form>
     </div>
   </nav>
-    <!-- navbar end -->
+  <!-- navbar end -->
 
-    <!-- contct section start -->
+  <!-- ===== HERO BANNER ===== -->
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <h1>Contact <span>Us</span></h1>
+      <p>We'd love to hear from you. Reach out anytime.</p>
+      <div class="gn-hero-line"></div>
+    </div>
+  </section>
 
-     <div class="container">
-    <h2>Contact Us</h2>
-    <form id="contactForm">
-      <label for="name">Full Name</label>
-      <input type="text" id="name" placeholder="Enter your name" required>
-
-      <label for="email">Email Address</label>
-      <input type="email" id="email" placeholder="Enter your email" required>
-
-      <label for="message">Message</label>
-      <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
-
-      <button type="submit" class="send">Send Message</button>
-    </form>
+  <!-- ===== CONTACT INFO CARDS ===== -->
+  <div class="gn-section-title">
+    <h2>Get In <span>Touch</span></h2>
+    <p>Multiple ways to connect with the Global News team</p>
   </div>
 
+  <div class="gn-contact-info">
+    <div class="gn-info-card">
+      <i class="fa-solid fa-location-dot"></i>
+      <h3>Our Location</h3>
+      <p>Global Group of Institutions<br>Kolkata, West Bengal, India</p>
+    </div>
+    <div class="gn-info-card">
+      <i class="fa-solid fa-phone"></i>
+      <h3>Call Us</h3>
+      <p>+91 98765 43210<br>+91 12345 67890</p>
+    </div>
+    <div class="gn-info-card">
+      <i class="fa-solid fa-envelope"></i>
+      <h3>Email Us</h3>
+      <p>info@globalnews.com<br>support@globalnews.com</p>
+    </div>
+  </div>
 
+  <!-- ===== CONTACT FORM + INFO ===== -->
+  <div class="gn-contact-wrapper">
 
-    <!-- boostap js link -->
-     <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
+    <!-- Left Info Panel -->
+    <div class="gn-contact-left">
+      <h3>Let's <span>Talk</span></h3>
+      <p>Have a news tip, feedback, or partnership inquiry? Our team is available 24/7 to assist you.</p>
 
-<!-- footer Start -->
- <footer>
-    <p>© 2025 Global News | All Rights Reserved <br>
-        Developed by Sudip Kumar Mandal | Global Group of Institutions 
-    </p>
- </footer>
-<!-- footer end -->
+      <div class="gn-cl-item">
+        <i class="fa-solid fa-headset"></i>
+        <div>
+          <strong>24/7 Support</strong>
+          <span>Always here to help you</span>
+        </div>
+      </div>
+      <div class="gn-cl-item">
+        <i class="fa-solid fa-bolt"></i>
+        <div>
+          <strong>Fast Response</strong>
+          <span>We reply within 24 hours</span>
+        </div>
+      </div>
+      <div class="gn-cl-item">
+        <i class="fa-solid fa-shield-halved"></i>
+        <div>
+          <strong>Secure & Private</strong>
+          <span>Your data is safe with us</span>
+        </div>
+      </div>
 
+      <div class="gn-cl-social">
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="gn-contact-form">
+      <h3>Send a <span>Message</span></h3>
+      <p>Fill out the form below and we'll get back to you shortly.</p>
+
+      <form id="contactForm">
+        <div class="gn-form-row">
+          <div class="gn-form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+          </div>
+          <div class="gn-form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+          </div>
+        </div>
+
+        <div class="gn-form-group">
+          <label for="subject">Subject</label>
+          <select id="subject" required>
+            <option value="">Select a topic</option>
+            <option value="news-tip">News Tip</option>
+            <option value="feedback">Feedback</option>
+            <option value="partnership">Partnership</option>
+            <option value="advertising">Advertising</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="gn-form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+        </div>
+
+        <button type="submit" class="gn-submit-btn">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+
+        <div class="gn-form-status" id="gnFormStatus"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== MAP SECTION ===== -->
+  <div class="gn-section-title">
+    <h2>Find <span>Us</span></h2>
+    <p>Visit our office in Kolkata, West Bengal</p>
+  </div>
+
+  <div class="gn-map-section">
+    <div class="gn-map-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.123456789!2d88.363895!3d22.572646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDM0JzIxLjUiTiA4OMKwMjEnNTAuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <div class="gn-section-title">
+    <h2>Frequently Asked <span>Questions</span></h2>
+    <p>Quick answers to common questions</p>
+  </div>
+
+  <div class="gn-faq-section">
+    <div class="gn-faq-item">
+      <div class="gn-faq-q">How can I submit a news tip? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="gn-faq-a">Use the contact form above and select "News Tip" as the subject. Our editorial team will review your submission and get back to you within 24 hours.</div>
+    </div>
+    <div class="gn-faq-item">
+      <div class="gn-faq-q">Do you offer advertising opportunities? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="gn-faq-a">Yes! We offer various advertising packages including banner ads, sponsored articles, and newsletter placements. Select "Advertising" in the contact form for details.</div>
+    </div>
+    <div class="gn-faq-item">
+      <div class="gn-faq-q">How quickly do you respond? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="gn-faq-a">We aim to respond to all inquiries within 24 hours. For urgent news tips, our team is available 24/7 via WhatsApp and email.</div>
+    </div>
+    <div class="gn-faq-item">
+      <div class="gn-faq-q">Can I republish your articles? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="gn-faq-a">Content republishing requires written permission. Please contact us with details about your publication and intended use.</div>
+    </div>
+  </div>
+
+  <!-- ===== CTA STRIP ===== -->
+  <section class="gn-cta-strip">
+    <h2>Stay Updated With Global News</h2>
+    <p>Get the latest breaking news delivered straight to your inbox.</p>
+    <a href="./index.html">Back to Home <i class="fa-solid fa-arrow-right"></i></a>
+  </section>
+
+  <!-- bootstrap js -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"
+    integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj"
+    crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct"
+    crossorigin="anonymous"></script>
+
+  <!-- ===== CONTACT PAGE SCRIPTS ===== -->
+  <script>
+    // ---------- PRELOADER ----------
+    window.addEventListener("load", () => {
+      const preloader = document.getElementById("gnPreloader");
+      if (preloader) setTimeout(() => preloader.classList.add("hide"), 600);
+    });
+
+    // ---------- PROGRESS BAR ----------
+    window.addEventListener("scroll", () => {
+      const bar = document.getElementById("gnProgressBar");
+      if (!bar) return;
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const percent = (scrollTop / scrollHeight) * 100;
+      bar.style.width = percent + "%";
+    });
+
+    // ---------- SCROLL TO TOP ----------
+    const gnScrollTop = document.getElementById("gnScrollTop");
+    window.addEventListener("scroll", () => {
+      if (!gnScrollTop) return;
+      if (window.scrollY > 400) gnScrollTop.classList.add("show");
+      else gnScrollTop.classList.remove("show");
+    });
+    if (gnScrollTop) {
+      gnScrollTop.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    // ---------- FAQ ACCORDION ----------
+    document.querySelectorAll(".gn-faq-q").forEach((q) => {
+      q.addEventListener("click", () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".gn-faq-item").forEach((i) => i.classList.remove("open"));
+        if (!isOpen) item.classList.add("open");
+      });
+    });
+
+    // ---------- CONTACT FORM ----------
+    const contactForm = document.getElementById("contactForm");
+    const gnFormStatus = document.getElementById("gnFormStatus");
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value;
+        const message = document.getElementById("message").value.trim();
+
+        // Simple validation
+        if (!name || !email || !subject || !message) {
+          showStatus("error", "Please fill in all fields.");
+          return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          showStatus("error", "Please enter a valid email address.");
+          return;
+        }
+
+        // Simulate sending
+        showStatus("success", "✅ Message sent successfully! We'll get back to you soon.");
+        contactForm.reset();
+
+        setTimeout(() => {
+          gnFormStatus.classList.remove("show");
+        }, 5000);
+      });
+    }
+
+    function showStatus(type, msg) {
+      if (!gnFormStatus) return;
+      gnFormStatus.className = "gn-form-status show " + type;
+      gnFormStatus.innerHTML = `<i class="fa-solid fa-${type === "success" ? "circle-check" : "circle-exclamation"}"></i> ${msg}`;
+    }
+
+    // ---------- KEYBOARD SHORTCUTS ----------
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Home") window.scrollTo({ top: 0, behavior: "smooth" });
+      if (e.key === "End") window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+    });
+
+    // ---------- CONSOLE BRANDING ----------
+    console.log(
+      "%c GLOBAL NEWS %c Contact Page ",
+      "background:#e50914;color:#fff;font-size:18px;font-weight:bold;padding:6px 12px;border-radius:4px 0 0 4px;",
+      "background:#111;color:#fff;font-size:14px;padding:6px 12px;border-radius:0 4px 4px 0;"
+    );
+  </script>
+
+  <!-- footer Start -->
+  <!-- footer Start -->
+  <footer class="premium-footer" id="premiumFooter">
+    <!-- Fixed background image layer -->
+    <div class="pf-bg"></div>
+    <!-- Black overlay layer -->
+    <div class="pf-overlay"></div>
+    <!-- Subtle animated particles -->
+    <div class="pf-particles" id="pfParticles"></div>
+
+    <div class="pf-container">
+
+      <!-- ===== TOP BRAND ROW ===== -->
+      <div class="pf-brand-row">
+        <div class="pf-brand-left">
+          <img src="./image/navlogo.png" alt="Global News Logo" class="pf-logo">
+        </div>
+
+        <div class="pf-brand-right">
+          <div class="pf-live-badge">
+            <span class="pf-live-dot"></span> LIVE UPDATES 24/7
+          </div>
+          <form class="pf-newsletter" onsubmit="return subscribeNewsletter(event)">
+            <input type="email" placeholder="Enter your email for daily news..." required>
+            <button type="submit"><i class="fa-solid fa-paper-plane"></i> Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ===== STATS STRIP ===== -->
+      <div class="pf-stats">
+        <div class="pf-stat"><i class="fa-solid fa-newspaper"></i>
+          <h3 data-count="12500">0</h3>
+          <p>Articles Published</p>
+        </div>
+        <div class="pf-stat"><i class="fa-solid fa-users"></i>
+          <h3 data-count="85000">0</h3>
+          <p>Daily Readers</p>
+        </div>
+        <div class="pf-stat"><i class="fa-solid fa-globe"></i>
+          <h3 data-count="120">0</h3>
+          <p>Countries Covered</p>
+        </div>
+        <div class="pf-stat"><i class="fa-solid fa-clock"></i>
+          <h3 data-count="24">0</h3>
+          <p>Hours Live Coverage</p>
+        </div>
+      </div>
+
+      <!-- ===== MAIN COLUMNS ===== -->
+      <div class="pf-columns">
+
+        <div class="pf-col">
+          <h4><i class="fa-solid fa-layer-group"></i> Categories</h4>
+          <ul>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="#">Top News</a></li>
+            <li><a href="#">Kolkata</a></li>
+            <li><a href="#">India</a></li>
+            <li><a href="#">Game</a></li>
+            <li><a href="#">Life Style</a></li>
+            <li><a href="#">Entertainment</a></li>
+          </ul>
+        </div>
+
+        <div class="pf-col">
+          <h4><i class="fa-solid fa-compass"></i> Others</h4>
+          <ul>
+            <li><a href="#">Education</a></li>
+            <li><a href="#">Technology</a></li>
+            <li><a href="#">Abroad</a></li>
+            <li><a href="#">North Bengal</a></li>
+            <li><a href="#">South Bengal</a></li>
+            <li><a href="#">Sports</a></li>
+          </ul>
+        </div>
+
+        <div class="pf-col">
+          <h4><i class="fa-solid fa-building"></i> Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Advertise With Us</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="pf-col">
+          <h4><i class="fa-solid fa-share-nodes"></i> Follow Us</h4>
+          <div class="pf-social">
+            <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          </div>
+          <p class="pf-brand-note">Global Group Of Institutions</p>
+
+          <div class="pf-apps">
+            <a href="#" class="pf-app-btn"><i class="fa-brands fa-google-play"></i> Google Play</a>
+            <a href="#" class="pf-app-btn"><i class="fa-brands fa-apple"></i> App Store</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ===== TRENDING TAGS ===== -->
+      <div class="pf-tags">
+        <span class="pf-tags-label"><i class="fa-solid fa-fire"></i> Trending:</span>
+        <a href="#">#BreakingNews</a>
+        <a href="#">#India</a>
+        <a href="#">#Kolkata</a>
+        <a href="#">#Sports</a>
+        <a href="#">#Technology</a>
+        <a href="#">#Entertainment</a>
+        <a href="#">#Education</a>
+        <a href="#">#World</a>
+      </div>
+
+      <!-- ===== BOTTOM BAR ===== -->
+      <div class="pf-bottom">
+        <p>© 2025 Global News | All Rights Reserved</p>
+        <p>Developed by Sudip Kumar Mandal | Global Group of Institutions</p>
+        <div class="pf-bottom-links">
+          <a href="#">Sitemap</a>
+          <a href="#">RSS Feed</a>
+          <a href="#">Disclaimer</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Back to top button -->
+    <button class="pf-top-btn" id="pfTopBtn" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+  </footer>
+  <!-- footer end -->
+  <!-- footer end -->
 
 </body>
+
 </html>
