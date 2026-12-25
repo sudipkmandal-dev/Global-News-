@@ -1,6 +1,6 @@
 //  fetch news code in using api key and url
 
-    fetch("https://newsapi.org/v2/everything?q=india&apiKey=7775e332779d41489cce3d7fcc45eedc")
+    fetch("https://newsapi.org/v2/everything?q=game&apiKey=7775e332779d41489cce3d7fcc45eedc")
       .then(res => res.json())
       .then(data => {
         let newsList = data.articles;
